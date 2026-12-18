@@ -8,6 +8,7 @@ import { motion } from 'framer-motion';
 import { Movie } from '@/lib/types';
 import { addToPlaylist, removeFromPlaylist, isInPlaylist } from '@/lib/storage';
 import { playGlassClick, playGlassHover } from '@/lib/sound';
+import { PosterTiltWrapper } from './PosterTiltWrapper';
 
 interface MovieShelfProps {
   title: string;
@@ -116,10 +117,11 @@ export const MovieShelf: React.FC<MovieShelfProps> = ({
           const isPoster = aspectRatio === 'poster';
 
           return (
-            <motion.div
+            <PosterTiltWrapper
               key={`${movie.id}-${idx}`}
-              whileHover={{ y: -3 }}
-              transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+              maxTilt={10}
+              hoverScale={1.07}
+              hoverY={-8}
               onClick={() => {
                 playGlassClick();
                 if (onOpenDetails) {
@@ -129,7 +131,7 @@ export const MovieShelf: React.FC<MovieShelfProps> = ({
                 }
               }}
               onMouseEnter={playGlassHover}
-              className={`group relative flex-none rounded-2xl sm:rounded-[1.6rem] overflow-hidden border border-[#E5DDD2] hover:border-[#D6CBC0] transition-all duration-300 shadow-sm hover:shadow-xl cursor-pointer bg-[#F5EFE6] ${
+              className={`group relative flex-none rounded-2xl sm:rounded-[1.6rem] overflow-hidden border border-[#E5DDD2] hover:border-[#7A242B]/60 transition-all duration-200 shadow-sm hover:shadow-lg cursor-pointer bg-[#F5EFE6] ${
                 isPoster
                   ? 'w-[145px] sm:w-[180px] md:w-[200px] h-[215px] sm:h-[265px] md:h-[295px]'
                   : 'w-[200px] sm:w-[245px] md:w-[275px] h-[150px] sm:h-[180px] md:h-[200px]'
@@ -137,7 +139,7 @@ export const MovieShelf: React.FC<MovieShelfProps> = ({
             >
               {/* Image Artwork */}
               <div
-                className="absolute inset-0 bg-cover bg-center transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-106"
+                className="absolute inset-0 bg-cover bg-center transition-transform duration-300 ease-out group-hover:scale-105"
                 style={{
                   backgroundImage: `url(${
                     isPoster
@@ -148,19 +150,19 @@ export const MovieShelf: React.FC<MovieShelfProps> = ({
               />
 
               {/* Gradient Vignette */}
-              <div className="absolute inset-0 bg-gradient-to-t from-[#231215] via-[#231215]/35 to-transparent opacity-85 group-hover:opacity-80 transition-opacity" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#1E0E11] via-[#231215]/35 to-transparent opacity-85 group-hover:opacity-95 transition-opacity duration-300" />
 
               {/* Top Rank Number (For Trending Top 10) */}
               {showRankNumber && (
-                <div className="absolute top-2.5 left-2.5 z-10">
-                  <span className="font-serif text-2xl sm:text-3xl font-black text-white/90 drop-shadow-md">
+                <div className="absolute top-2.5 left-2.5 z-10 transition-transform duration-300 group-hover:scale-110">
+                  <span className="font-serif text-2xl sm:text-3xl font-black text-white/95 drop-shadow-md">
                     #{idx + 1}
                   </span>
                 </div>
               )}
 
               {/* Top Rating Badge */}
-              <div className="absolute top-2.5 right-2.5 z-10">
+              <div className="absolute top-2.5 right-2.5 z-10 transition-transform duration-300 group-hover:scale-105">
                 {movie.rating ? (
                   <span className="flex items-center gap-1 text-[11px] font-bold px-2 py-0.5 rounded-full bg-[#FAF5EE]/95 border border-[#E8DFD4] text-[#231215] shadow-xs tabular-nums">
                     <Star className="w-3 h-3 fill-[#C27803] text-[#C27803]" />
@@ -170,14 +172,14 @@ export const MovieShelf: React.FC<MovieShelfProps> = ({
               </div>
 
               {/* Central Play Trigger on Hover */}
-              <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none z-10">
-                <div className="w-11 h-11 rounded-full bg-[#7A242B] text-white flex items-center justify-center shadow-xl transform scale-75 group-hover:scale-100 transition-transform duration-300">
+              <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none z-10">
+                <div className="w-11 h-11 rounded-full bg-[#7A242B]/95 text-white flex items-center justify-center shadow-lg border border-white/25">
                   <Play className="w-4 h-4 fill-current ml-0.5" />
                 </div>
               </div>
 
               {/* Bottom Film Metadata */}
-              <div className="absolute bottom-0 left-0 right-0 p-3 sm:p-3.5 z-10 space-y-1">
+              <div className="absolute bottom-0 left-0 right-0 p-3 sm:p-3.5 z-10 space-y-1 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-0.5">
                 <h3 className="font-serif text-xs sm:text-sm font-bold text-white line-clamp-1 group-hover:text-amber-100 transition-colors">
                   {movie.title}
                 </h3>
@@ -193,7 +195,7 @@ export const MovieShelf: React.FC<MovieShelfProps> = ({
                   <button
                     onClick={(e) => handleToggleWatchlist(e, movie)}
                     aria-label={inList ? 'Remove from Watchlist' : 'Add to Watchlist'}
-                    className={`p-1 rounded-full transition ${
+                    className={`p-1 rounded-full transition-transform duration-200 hover:scale-125 ${
                       inList ? 'text-[#C27803]' : 'text-white/70 hover:text-white'
                     }`}
                   >
@@ -201,7 +203,7 @@ export const MovieShelf: React.FC<MovieShelfProps> = ({
                   </button>
                 </div>
               </div>
-            </motion.div>
+            </PosterTiltWrapper>
           );
         })}
       </div>

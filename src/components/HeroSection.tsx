@@ -20,6 +20,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Movie } from '@/lib/types';
 import { playGlassClick, playGlassHover } from '@/lib/sound';
 import { addToPlaylist, removeFromPlaylist, isInPlaylist } from '@/lib/storage';
+import { PosterTiltWrapper } from './PosterTiltWrapper';
 
 interface HeroSectionProps {
   movies: Movie[];
@@ -169,9 +170,18 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ movies, onOpenDetails 
           </div>
 
           {/* Curator's Synopsis */}
-          <p className="text-xs sm:text-sm text-[#5B4346] leading-relaxed line-clamp-3 max-w-xl font-normal">
-            {currentMovie.overview}
-          </p>
+          <AnimatePresence mode="wait">
+            <motion.p
+              key={`overview-${currentMovie.id}`}
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -6 }}
+              transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+              className="text-xs sm:text-sm text-[#5B4346] leading-relaxed line-clamp-3 max-w-xl font-normal"
+            >
+              {currentMovie.overview}
+            </motion.p>
+          </AnimatePresence>
 
           {/* Action Buttons: Solid Terracotta Pill (Like Reference "Get Started") + Framed Notes */}
           <div className="flex items-center gap-3 pt-2 flex-wrap">
@@ -265,9 +275,12 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ movies, onOpenDetails 
             RIGHT (5 COLS): FRAMED ARTISANAL CINEMA STILL (Inspired by Reference Photo)
         ======================================================== */}
         <div className="lg:col-span-5 flex flex-col justify-center">
-          <div
+          <PosterTiltWrapper
+            maxTilt={6}
+            hoverScale={1.02}
+            hoverY={-4}
             onClick={() => router.push(`/watch/${currentMovie.id}`)}
-            className="group relative rounded-3xl sm:rounded-[2.2rem] overflow-hidden border-2 border-[#E8DFD3] shadow-[0_16px_40px_-10px_rgba(45,18,22,0.12)] cursor-pointer aspect-[4/5] sm:aspect-[4/4.8] bg-[#F5EFE6]"
+            className="group relative rounded-3xl sm:rounded-[2.2rem] overflow-hidden border-2 border-[#E8DFD3] hover:border-[#7A242B]/50 shadow-[0_16px_40px_-10px_rgba(45,18,22,0.12)] cursor-pointer aspect-[4/5] sm:aspect-[4/4.8] bg-[#F5EFE6] transition-all duration-200"
           >
             {/* Framed Cinematic Photograph */}
             <AnimatePresence mode="wait">
@@ -275,26 +288,26 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ movies, onOpenDetails 
                 key={currentMovie.id}
                 src={currentMovie.posterUrl || currentMovie.backdropUrl}
                 alt={currentMovie.title}
-                initial={{ opacity: 0, scale: 1.05 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.98 }}
-                transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-                className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.35, ease: 'easeOut' }}
+                className="w-full h-full object-cover transition-transform duration-300 ease-out group-hover:scale-103"
               />
             </AnimatePresence>
 
             {/* Subtle Vignette Gradient for Depth */}
-            <div className="absolute inset-0 bg-gradient-to-t from-[#231215]/80 via-transparent to-transparent opacity-85 group-hover:opacity-75 transition-opacity" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#231215]/85 via-transparent to-transparent opacity-85 group-hover:opacity-75 transition-opacity" />
 
-            {/* Central Magnetic Play Emblem */}
-            <div className="absolute inset-0 flex items-center justify-center">
-              <div className="w-16 h-16 sm:w-18 sm:h-18 rounded-full bg-[#7A242B]/90 backdrop-blur-md text-white flex items-center justify-center border-2 border-white/60 shadow-xl group-hover:scale-110 group-hover:bg-[#641C22] transition-all duration-300">
+            {/* Central Play Emblem */}
+            <div className="absolute inset-0 flex items-center justify-center z-10">
+              <div className="w-16 h-16 sm:w-18 sm:h-18 rounded-full bg-[#7A242B]/90 backdrop-blur-md text-white flex items-center justify-center border-2 border-white/60 shadow-xl group-hover:bg-[#641C22] transition-colors duration-200">
                 <Play className="w-6 h-6 fill-white text-white ml-0.5" />
               </div>
             </div>
 
             {/* Bottom Caption Pill (Like Curated Gallery Tag) */}
-            <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between text-white/95 text-xs z-10 px-4 py-2.5 rounded-2xl bg-black/40 backdrop-blur-md border border-white/20">
+            <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between text-white/95 text-xs z-10 px-4 py-2.5 rounded-2xl bg-black/45 backdrop-blur-md border border-white/20 transition-transform duration-300 group-hover:-translate-y-0.5">
               <span className="font-serif italic text-white truncate pr-2">
                 Curator's Screen Edition
               </span>
@@ -302,7 +315,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ movies, onOpenDetails 
                 Direct nxsha stream
               </span>
             </div>
-          </div>
+          </PosterTiltWrapper>
         </div>
 
       </div>

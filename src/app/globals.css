@@ -186,13 +186,10 @@ html, body {
 
 /* Tactile Spring Utilities */
 .spring-hover {
-  transition: transform 0.35s var(--spring-easing), box-shadow 0.35s var(--spring-easing);
-}
-.spring-hover:hover {
-  transform: translateY(-2px) scale(1.02);
+  transition: transform 0.2s ease-out, box-shadow 0.2s ease-out;
 }
 .spring-hover:active {
-  transform: translateY(0) scale(0.98);
+  transform: scale(0.98);
 }
 
 /* Hide scrollbar for clean carousels */
@@ -202,4 +199,13 @@ html, body {
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
+}
+
+/* Accessibility: Respect Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

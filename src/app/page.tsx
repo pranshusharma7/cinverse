@@ -269,9 +269,9 @@ export default function HomePage() {
               <Link
                 key={genre.name}
                 href={`/explore?genre=${encodeURIComponent(genre.name)}`}
-                className="p-4 rounded-2xl border border-[#E5DDD2] bg-[#FFFDFB] hover:bg-[#FAF6F0] flex flex-col items-center text-center gap-2.5 hover:scale-105 active:scale-95 transition-all duration-300 shadow-xs hover:shadow-md group"
+                className="p-4 rounded-2xl border border-[#E5DDD2] hover:border-[#7A242B]/50 bg-[#FFFDFB] hover:bg-[#FAF6F0] flex flex-col items-center text-center gap-2.5 transition-all duration-200 shadow-xs hover:shadow-md group"
               >
-                <div className="p-2 rounded-xl bg-[#F6ECE6] text-[#7A242B] group-hover:scale-110 transition-transform">
+                <div className="p-2 rounded-xl bg-[#F6ECE6] text-[#7A242B]">
                   <Icon className="w-4 h-4 text-[#7A242B]" />
                 </div>
                 <span className="font-serif text-xs font-bold text-[#231215] group-hover:text-[#7A242B] transition-colors">

@@ -99,7 +99,7 @@ export default function TVSeriesPage() {
 
       {/* Series Grid */}
       {loading ? (
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 sm:gap-5">
+        <div className="poster-row grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 sm:gap-5">
           {Array.from({ length: 10 }).map((_, i) => (
             <div
               key={i}
@@ -112,7 +112,7 @@ export default function TVSeriesPage() {
           No television chronicles available in this category.
         </div>
       ) : (
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 sm:gap-5">
+        <div className="poster-row grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 sm:gap-5">
           {series.map((show) => (
             <MovieCard
               key={show.id}

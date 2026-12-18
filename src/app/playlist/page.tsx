@@ -177,7 +177,7 @@ export default function PlaylistPage() {
             </Link>
           </div>
         ) : (
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 sm:gap-5">
+          <div className="poster-row grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 sm:gap-5">
             {filteredPlaylist.map((item) => (
               <div key={item.movieId} className="relative group">
                 <MovieCard

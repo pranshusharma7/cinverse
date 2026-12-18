@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
+import { MotionConfig } from 'framer-motion';
 import { SidebarDock } from './SidebarDock';
 import { MobileBottomNav } from './MobileBottomNav';
 import { TopNavigation } from './TopNavigation';
@@ -29,6 +30,7 @@ export const GlassContainer: React.FC<GlassContainerProps> = ({ children }) => {
   }, []);
 
   return (
+    <MotionConfig reducedMotion="user">
     <div className="relative min-h-screen w-full flex flex-col items-center justify-start py-2 sm:py-6 px-2 sm:px-6 lg:pl-24 lg:pr-8 pb-28 sm:pb-32 lg:pb-8 text-[#231215]">
       {/* Sunlit Architectural Ambient Lighting */}
       <BackgroundMesh />
@@ -55,5 +57,6 @@ export const GlassContainer: React.FC<GlassContainerProps> = ({ children }) => {
       <SearchModal isOpen={searchOpen} onClose={() => setSearchOpen(false)} />
       <PreferencesModal isOpen={preferencesOpen} onClose={() => setPreferencesOpen(false)} />
     </div>
+    </MotionConfig>
   );
 };

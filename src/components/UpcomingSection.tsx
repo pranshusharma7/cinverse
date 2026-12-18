@@ -7,6 +7,7 @@ import { Play, Calendar, Sparkles, Clock } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { Movie } from '@/lib/types';
 import { playGlassClick, playGlassHover } from '@/lib/sound';
+import { PosterTiltWrapper } from './PosterTiltWrapper';
 
 interface UpcomingSectionProps {
   movies: Movie[];
@@ -63,10 +64,11 @@ export const UpcomingSection: React.FC<UpcomingSectionProps> = ({ movies, onOpen
           const countdownText = getReleaseCountdown(movie.releaseDate, movie.releaseYear);
 
           return (
-            <motion.div
+            <PosterTiltWrapper
               key={movie.id}
-              whileHover={{ y: -2 }}
-              transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+              maxTilt={6}
+              hoverScale={1.025}
+              hoverY={-4}
               onClick={() => {
                 playGlassClick();
                 if (onOpenDetails) {
@@ -76,23 +78,23 @@ export const UpcomingSection: React.FC<UpcomingSectionProps> = ({ movies, onOpen
                 }
               }}
               onMouseEnter={playGlassHover}
-              className="group relative flex-1 min-h-[190px] rounded-3xl overflow-hidden border border-[#E5DDD2] hover:border-[#D6CBC0] transition-all duration-300 shadow-sm hover:shadow-md cursor-pointer block bg-[#FFFDFB]"
+              className="group relative flex-1 min-h-[190px] rounded-3xl overflow-hidden border border-[#E5DDD2] hover:border-[#7A242B]/60 transition-all duration-200 shadow-sm hover:shadow-lg cursor-pointer flex flex-col justify-between bg-[#FFFDFB]"
             >
               {/* Backdrop Artwork */}
               <div
-                className="absolute inset-0 bg-cover bg-center transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105"
+                className="absolute inset-0 bg-cover bg-center transition-transform duration-300 ease-out group-hover:scale-105"
                 style={{
                   backgroundImage: `url(${movie.backdropUrl || movie.posterUrl})`,
                 }}
               />
 
               {/* Editorial Gradient */}
-              <div className="absolute inset-0 bg-gradient-to-t from-[#231215]/90 via-[#231215]/40 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#1E0E11]/95 via-[#231215]/45 to-transparent" />
               <div className="absolute inset-0 bg-gradient-to-r from-[#231215]/75 via-transparent to-transparent" />
 
               {/* Top Countdown Badge */}
               <div className="relative z-10 p-4 flex items-center justify-between">
-                <span className="px-3 py-1 rounded-full bg-[#7A242B]/90 text-white border border-white/20 text-[11px] font-medium backdrop-blur-md shadow-xs flex items-center gap-1.5 tabular-nums">
+                <span className="px-3 py-1 rounded-full bg-[#7A242B]/90 text-white border border-white/20 text-[11px] font-medium backdrop-blur-md shadow-xs flex items-center gap-1.5 tabular-nums transition-transform duration-300 group-hover:scale-105">
                   <Clock className="w-3 h-3 text-white" />
                   <span>{countdownText}</span>
                 </span>
@@ -106,7 +108,7 @@ export const UpcomingSection: React.FC<UpcomingSectionProps> = ({ movies, onOpen
 
               {/* Bottom Info & Play Trailer Trigger */}
               <div className="relative z-10 p-4 flex items-end justify-between mt-auto">
-                <div className="space-y-1 max-w-[70%]">
+                <div className="space-y-1 max-w-[70%] transition-transform duration-300 group-hover:-translate-y-0.5">
                   <h3 className="font-serif text-sm sm:text-base font-bold text-white leading-tight group-hover:text-amber-200 transition-colors">
                     {movie.title}
                   </h3>
@@ -116,12 +118,12 @@ export const UpcomingSection: React.FC<UpcomingSectionProps> = ({ movies, onOpen
                   </div>
                 </div>
 
-                {/* Magnetic Play Trailer Button */}
-                <div className="w-10 h-10 rounded-full bg-white text-[#231215] flex items-center justify-center shadow-lg group-hover:scale-110 group-hover:bg-[#7A242B] group-hover:text-white transition-all duration-300">
+                {/* Play Trailer Button */}
+                <div className="w-10 h-10 rounded-full bg-white text-[#231215] flex items-center justify-center shadow-lg group-hover:bg-[#7A242B] group-hover:text-white transition-colors duration-200">
                   <Play className="w-4 h-4 fill-current ml-0.5" />
                 </div>
               </div>
-            </motion.div>
+            </PosterTiltWrapper>
           );
         })}
       </div>

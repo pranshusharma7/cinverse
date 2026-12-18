@@ -20,6 +20,7 @@ import { getMovieDetails, getTVSeasonEpisodes } from '@/lib/api';
 import { Movie } from '@/lib/types';
 import { addToPlaylist, removeFromPlaylist, isInPlaylist } from '@/lib/storage';
 import { MovieCard } from '@/components/MovieCard';
+import { PosterTiltWrapper } from '@/components/PosterTiltWrapper';
 import { INITIAL_MOVIES } from '@/lib/mockData';
 import { playGlassClick, playGlassHover } from '@/lib/sound';
 
@@ -159,13 +160,18 @@ function MovieDetailsContent() {
         {/* Content Container */}
         <div className="relative z-10 p-6 sm:p-10 flex flex-col md:flex-row gap-8 items-start">
           {/* Movie Poster */}
-          <div className="w-48 sm:w-60 aspect-[2/3] rounded-3xl overflow-hidden border-2 border-white/30 shadow-2xl shrink-0 group">
+          <PosterTiltWrapper
+            maxTilt={8}
+            hoverScale={1.04}
+            hoverY={-5}
+            className="w-48 sm:w-60 aspect-[2/3] rounded-3xl overflow-hidden border-2 border-white/30 shadow-2xl shrink-0 group transition-all duration-200"
+          >
             <img
               src={movie.posterUrl || movie.backdropUrl}
               alt={movie.title}
-              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              className="w-full h-full object-cover group-hover:scale-103 transition-transform duration-300 ease-out"
             />
-          </div>
+          </PosterTiltWrapper>
 
           {/* Details Column */}
           <div className="flex-1 space-y-4">
